@@ -1,0 +1,26 @@
+# Python bytecode files
+*.pyc
+__pycache__
+
+# Django specific
+db.sqlite3
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+__pycache__
+*.sqlite3
+*.bak
+*.swp
+
+# Local settings
+.env
+
+# Virtual environment
+venv/
+env/
+
+# Docker
+docker-compose.override.yml
+Dockerfile
