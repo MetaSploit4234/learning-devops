@@ -1,9 +1,17 @@
-
-
 services:
   web:
     build:
       context: .
       dockerfile: backend/Dockerfile
+    container_name: cloud-web
+    command: python manage.py runserver 0.0.0.0:8000
     ports:
       - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      DB_NAME: backend
+      DB_USER: salaa
+      DB_PASSWORD: Kips254!
+      DB_HOST: host.docker.internal
+      DB_PORT: 3306

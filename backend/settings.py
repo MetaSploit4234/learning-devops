@@ -78,22 +78,31 @@ TEMPLATES = [
 # -----------------------------
 WSGI_APPLICATION = 'backend.wsgi.application'
 
+
 # -----------------------------
-# Database (AWS RDS MySQL)
+# Database (LOCAL)
 # -----------------------------
+import os
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'backend',  # Your RDS database name
-        'USER': 'salaa',
-        'PASSWORD': 'Kips254!',
-        'HOST': 'learn-cloud-database-deployment.c4h0u6owsyl6.us-east-1.rds.amazonaws.com',
-        'PORT': '3306',
+        'NAME': os.getenv('DB_NAME', 'security'),
+        'USER': os.getenv('DB_USER', 'salaa'),
+        'PASSWORD': os.getenv('DB_PASSWORD', 'Kips254!'),
+        'HOST': os.getenv('DB_HOST', 'db'),
+        'PORT': os.getenv('DB_PORT', '3306'),
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
         },
     }
 }
+
+# -----------------------------
+# Database (AWS RDS MySQL)
+# -----------------------------
+
+
 
 # -----------------------------
 # Password validation
